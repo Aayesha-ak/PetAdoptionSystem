@@ -1,0 +1,3 @@
+PET-101|Bruno|Dog|3|Vaccinated|Adopted|Male
+PET-102|Luna|Cat|2|Not Vaccinated|Available for Adoption|Female
+PET-103|Coco|Cat|3|Vaccinated|Available for Adoption|Female

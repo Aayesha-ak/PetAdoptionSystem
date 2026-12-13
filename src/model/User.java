@@ -15,6 +15,25 @@ public class User extends UserAccount {
     private String contactNumber;
 
     /**
+     * Updates the static user ID counter when loading users from file
+     * so suggested IDs remain unique across restarts.
+     */
+    public static void syncCounterFromId(String existingUserId) {
+        if (existingUserId != null && existingUserId.toUpperCase().startsWith(USER_ID_PREFIX)) {
+            try {
+                int numericId = Integer.parseInt(
+                        existingUserId.substring(USER_ID_PREFIX.length()).trim()
+                );
+                if (numericId > userCounter) {
+                    userCounter = numericId;
+                }
+            } catch (NumberFormatException ignored) {
+                // Ignore custom/non-numeric IDs
+            }
+        }
+    }
+
+    /**
      * Generates a suggested User ID (e.g., USR-101).
      */
     public static String generateNextUserId() {

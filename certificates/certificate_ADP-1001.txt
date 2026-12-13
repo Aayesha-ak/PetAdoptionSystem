@@ -1,0 +1,26 @@
+============================================================
+                 PET ADOPTION CERTIFICATE                   
+============================================================
+Adoption ID        : ADP-1001
+Request Date       : 2026-12-13
+Adoption Date      : 2026-12-13
+Status             : Approved
+
+--- Pet Details ---
+Pet ID             : PET-101
+Pet Name           : Bruno
+Species            : Dog
+Age                : 3 year(s)
+Vaccination Status : Vaccinated
+Adoption Status    : Adopted
+
+--- Adopter Details ---
+Adopter / User ID  : USR-101
+Adopter Name       : Aayesha Kaliwala
+Contact Number     : 7226079943
+Age                : 22
+Address            : thane
+
+------------------------------------------------------------
+This certificate confirms the official adoption approval.
+============================================================

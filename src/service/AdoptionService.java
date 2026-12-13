@@ -9,6 +9,7 @@ import model.Adoption;
 import model.Animal;
 import model.User;
 import model.UserAccount;
+import util.FileStorageUtil;
 
 /**
  * AdoptionService handles all business logic and validation for Module 3:
@@ -23,9 +24,31 @@ import model.UserAccount;
 public class AdoptionService {
 
     private final ArrayList<Adoption> adoptionList;
+    private final PetService petService;
 
     public AdoptionService() {
+        this(null);
+    }
+
+    public AdoptionService(PetService petService) {
+        this.petService = petService;
         this.adoptionList = new ArrayList<>();
+        loadAdoptionsFromFile();
+    }
+
+    /**
+     * Loads saved adoption requests from adoptions.txt while avoiding duplicates.
+     */
+    private void loadAdoptionsFromFile() {
+        if (petService == null) {
+            return;
+        }
+        ArrayList<Adoption> loadedAdoptions = FileStorageUtil.loadAdoptions(petService);
+        for (Adoption adoption : loadedAdoptions) {
+            if (findAdoptionById(adoption.getAdoptionId()) == null) {
+                adoptionList.add(adoption);
+            }
+        }
     }
 
     /**
@@ -70,6 +93,7 @@ public class AdoptionService {
         Adopter adopter = new Adopter(loggedInUser, adopterAge, address.trim());
         Adoption adoption = new Adoption(pet, adopter, remarks);
         adoptionList.add(adoption);
+        FileStorageUtil.saveAdoptions(adoptionList);
         return adoption;
     }
 
@@ -92,6 +116,11 @@ public class AdoptionService {
 
         adoption.setStatus(Adoption.STATUS_APPROVED);
         pet.setAdopted(true);
+        FileStorageUtil.saveAdoptions(adoptionList);
+        if (petService != null) {
+            petService.savePets();
+        }
+        FileStorageUtil.generateAdoptionCertificate(adoption);
     }
 
     /**
@@ -103,6 +132,7 @@ public class AdoptionService {
         requireAdmin(performedBy);
         Adoption adoption = requirePendingAdoption(adoptionId);
         adoption.setStatus(Adoption.STATUS_REJECTED);
+        FileStorageUtil.saveAdoptions(adoptionList);
     }
 
     /**

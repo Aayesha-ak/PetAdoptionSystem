@@ -1,5 +1,7 @@
 package model;
 
+import util.PasswordUtil;
+
 /**
  * Abstract base class representing a system account (Admin or User).
  *
@@ -44,10 +46,10 @@ public abstract class UserAccount {
     }
 
     /**
-     * Checks whether the entered password matches this account's password.
+     * Checks whether the entered password matches this account's stored password or hash.
      */
     public boolean checkPassword(String inputPassword) {
-        return password != null && password.equals(inputPassword);
+        return PasswordUtil.verifyPassword(inputPassword, password);
     }
 
     /**

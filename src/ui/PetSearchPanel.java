@@ -140,6 +140,7 @@ public class PetSearchPanel extends JPanel {
             "Pet ID",
             "Name",
             "Species",
+            "Gender",
             "Age",
             "Vaccination Status",
             "Adoption Status"
@@ -284,6 +285,7 @@ public class PetSearchPanel extends JPanel {
                 pet.getPetId(),
                 pet.getName(),
                 pet.getSpecies(),
+                pet.getGender(),
                 pet.getAge(),
                 pet.getVaccinationStatusText(),
                 pet.getAdoptionStatus()

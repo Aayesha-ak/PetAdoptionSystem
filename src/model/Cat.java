@@ -25,9 +25,21 @@ public class Cat extends Animal {
         super(name, age);
     }
 
+    /**
+     * Constructor 3: Restores a Cat record loaded from persistent file storage.
+     */
+    public Cat(String petId, String name, int age, boolean vaccinated, boolean adopted) {
+        super(petId, name, age, vaccinated, adopted);
+    }
+
     @Override
     public String getSpecies() {
         return "Cat";
+    }
+
+    @Override
+    public String getCareNote() {
+        return "Comfortable indoors with a litter box.";
     }
 
     /**
@@ -43,7 +55,7 @@ public class Cat extends Animal {
         System.out.println("Vaccination Status : " + getVaccinationStatusText());
         System.out.println("Adoption Status    : " + getAdoptionStatus());
         System.out.println("Adoption Fee       : Rs. " + DEFAULT_ADOPTION_FEE);
-        System.out.println("Care Note          : Comfortable indoors with a litter box and scratching post.");
+        System.out.println("Care Note          : " + getCareNote());
         System.out.println("----------------------------------------");
     }
 }

@@ -13,7 +13,6 @@ import javax.swing.JDialog;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import model.Animal;
-import model.Dog;
 
 /**
  * PetDetailsDialog displays complete information about a selected pet
@@ -33,7 +32,7 @@ public class PetDetailsDialog extends JDialog {
         this.pet = pet;
         this.onApplyForAdoption = onApplyForAdoption;
 
-        setSize(440, 360);
+        setSize(440, 390);
         setLocationRelativeTo(owner);
         setLayout(new BorderLayout(10, 10));
 
@@ -46,12 +45,10 @@ public class PetDetailsDialog extends JDialog {
     }
 
     private JPanel createDetailsPanel() {
-        JPanel panel = new JPanel(new GridLayout(8, 2, 10, 8));
+        JPanel panel = new JPanel(new GridLayout(9, 2, 10, 8));
         panel.setBorder(BorderFactory.createTitledBorder("Pet Information"));
 
-        String careNote = (pet instanceof Dog)
-                ? "Needs daily walks and outdoor exercise."
-                : "Comfortable indoors with a litter box.";
+        String careNote = pet.getCareNote();
 
         panel.add(createBoldLabel("Pet ID:"));
         panel.add(new JLabel(pet.getPetId()));
@@ -61,6 +58,9 @@ public class PetDetailsDialog extends JDialog {
 
         panel.add(createBoldLabel("Species:"));
         panel.add(new JLabel(pet.getSpecies()));
+
+        panel.add(createBoldLabel("Gender:"));
+        panel.add(new JLabel(pet.getGender()));
 
         panel.add(createBoldLabel("Age:"));
         panel.add(new JLabel(pet.getAge() + " year(s)"));

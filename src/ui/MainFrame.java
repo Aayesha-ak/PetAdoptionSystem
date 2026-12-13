@@ -47,7 +47,7 @@ public class MainFrame extends JFrame {
     public MainFrame() {
         this.petService = new PetService();
         this.authService = new AuthService();
-        this.adoptionService = new AdoptionService();
+        this.adoptionService = new AdoptionService(petService);
         this.rootCardLayout = new CardLayout();
         this.rootPanel = new JPanel(rootCardLayout);
 

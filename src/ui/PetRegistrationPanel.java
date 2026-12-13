@@ -32,6 +32,7 @@ public class PetRegistrationPanel extends JPanel {
     // Form components
     private JTextField nameField;
     private JComboBox<String> speciesComboBox;
+    private JComboBox<String> genderComboBox;
     private JTextField ageField;
     private JComboBox<String> vaccinationComboBox;
     private JButton registerButton;
@@ -61,11 +62,12 @@ public class PetRegistrationPanel extends JPanel {
         JPanel container = new JPanel(new BorderLayout(8, 8));
         container.setBorder(BorderFactory.createTitledBorder("Register a New Pet"));
 
-        JPanel fieldsPanel = new JPanel(new GridLayout(4, 2, 10, 10));
+        JPanel fieldsPanel = new JPanel(new GridLayout(5, 2, 10, 10));
         fieldsPanel.setBorder(BorderFactory.createEmptyBorder(10, 10, 5, 10));
 
         nameField = new JTextField();
         speciesComboBox = new JComboBox<>(new String[] { "Dog", "Cat" });
+        genderComboBox = new JComboBox<>(new String[] { "Male", "Female" });
         ageField = new JTextField();
         vaccinationComboBox = new JComboBox<>(new String[] { "Vaccinated", "Not Vaccinated" });
 
@@ -74,6 +76,9 @@ public class PetRegistrationPanel extends JPanel {
 
         fieldsPanel.add(new JLabel("Species:"));
         fieldsPanel.add(speciesComboBox);
+
+        fieldsPanel.add(new JLabel("Gender:"));
+        fieldsPanel.add(genderComboBox);
 
         fieldsPanel.add(new JLabel("Age (in years):"));
         fieldsPanel.add(ageField);
@@ -108,6 +113,7 @@ public class PetRegistrationPanel extends JPanel {
             "Pet ID",
             "Name",
             "Species",
+            "Gender",
             "Age (yrs)",
             "Vaccination Status",
             "Adoption Status",
@@ -182,6 +188,7 @@ public class PetRegistrationPanel extends JPanel {
         }
 
         String species = (String) speciesComboBox.getSelectedItem();
+        String gender = (String) genderComboBox.getSelectedItem();
         boolean isVaccinated = "Vaccinated".equals(vaccinationComboBox.getSelectedItem());
 
         // Polymorphism: Animal reference holding either a Dog or Cat object
@@ -191,6 +198,7 @@ public class PetRegistrationPanel extends JPanel {
         } else {
             newPet = isVaccinated ? new Cat(name, age, true) : new Cat(name, age);
         }
+        newPet.setGender(gender);
 
         if (petService.registerPet(newPet)) {
             refreshPetTable();
@@ -218,6 +226,7 @@ public class PetRegistrationPanel extends JPanel {
         nameField.setText("");
         ageField.setText("");
         speciesComboBox.setSelectedIndex(0);
+        genderComboBox.setSelectedIndex(0);
         vaccinationComboBox.setSelectedIndex(0);
         nameField.requestFocus();
     }
@@ -234,6 +243,7 @@ public class PetRegistrationPanel extends JPanel {
                 pet.getPetId(),
                 pet.getName(),
                 pet.getSpecies(),
+                pet.getGender(),
                 pet.getAge(),
                 pet.getVaccinationStatusText(),
                 pet.getAdoptionStatus(),

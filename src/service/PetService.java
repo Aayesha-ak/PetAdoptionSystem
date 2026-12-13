@@ -2,6 +2,7 @@ package service;
 
 import java.util.ArrayList;
 import model.Animal;
+import util.FileStorageUtil;
 
 /**
  * PetService manages all operations related to pets,
@@ -18,6 +19,26 @@ public class PetService {
 
     public PetService() {
         this.petList = new ArrayList<>();
+        loadPetsFromFile();
+    }
+
+    /**
+     * Loads saved pets from pets.txt into memory while avoiding duplicates.
+     */
+    private void loadPetsFromFile() {
+        ArrayList<Animal> loadedPets = FileStorageUtil.loadPets();
+        for (Animal pet : loadedPets) {
+            if (!isDuplicatePetId(pet.getPetId())) {
+                petList.add(pet);
+            }
+        }
+    }
+
+    /**
+     * Saves all current pet records and their statuses to pets.txt.
+     */
+    public void savePets() {
+        FileStorageUtil.savePets(petList);
     }
 
     /**
@@ -53,24 +74,8 @@ public class PetService {
         }
 
         petList.add(pet);
+        savePets();
         return true;
-    }
-
-    /**
-     * Displays all registered pets stored in the ArrayList.
-     * Demonstrates runtime polymorphism: pet.displayDetails() calls
-     * Dog's or Cat's overridden version automatically.
-     */
-    public void displayAllPets() {
-        if (petList.isEmpty()) {
-            System.out.println("\nNo pets are currently registered in the system.");
-            return;
-        }
-
-        System.out.println("\n===== REGISTERED PETS (" + petList.size() + ") =====");
-        for (Animal pet : petList) {
-            pet.displayDetails(); // Runtime polymorphism
-        }
     }
 
     /**
@@ -89,76 +94,10 @@ public class PetService {
         return petList.size();
     }
 
-    /**
-     * Method Overloading (1): Searches and displays pets by species ("Dog" or "Cat").
-     *
-     * @param species the species name to search for
-     */
-    public void searchPets(String species) {
-        if (petList.isEmpty()) {
-            System.out.println("\nNo pets are currently registered in the system.");
-            return;
-        }
-
-        int matchCount = 0;
-        System.out.println("\n===== SEARCH RESULTS FOR SPECIES: " + species.toUpperCase() + " =====");
-
-        for (Animal pet : petList) {
-            if (pet.getSpecies().equalsIgnoreCase(species)) {
-                pet.displayDetails();
-                matchCount++;
-            }
-        }
-
-        if (matchCount == 0) {
-            System.out.println("No " + species + "s found in the system.");
-        } else {
-            System.out.println("Total " + species + "(s) found: " + matchCount);
-        }
-    }
+    // --- Swing Search Methods (Method Overloading returning matching pets from ArrayList) ---
 
     /**
-     * Method Overloading (2): Searches and displays pets by adoption availability.
-     *
-     * @param availableOnly true to show only available pets, false to show adopted pets
-     */
-    public void searchPets(boolean availableOnly) {
-        if (petList.isEmpty()) {
-            System.out.println("\nNo pets are currently registered in the system.");
-            return;
-        }
-
-        int matchCount = 0;
-        String heading = availableOnly ? "PETS AVAILABLE FOR ADOPTION" : "ADOPTED PETS";
-        System.out.println("\n===== " + heading + " =====");
-
-        for (Animal pet : petList) {
-            if (pet.isAvailableForAdoption() == availableOnly) {
-                pet.displayDetails();
-                matchCount++;
-            }
-        }
-
-        if (matchCount == 0) {
-            System.out.println(availableOnly
-                    ? "No pets are currently available for adoption."
-                    : "No pets have been adopted yet.");
-        } else {
-            System.out.println("Total matching pets: " + matchCount);
-        }
-    }
-
-    /**
-     * Convenience method for Module 2: Displays only pets available for adoption.
-     */
-    public void displayAvailablePets() {
-        searchPets(true);
-    }
-
-    // --- Module 2 Swing Search Methods (returning data from ArrayList for JTable) ---
-
-    /**
-     * Method Overloading (3): Returns a list of pets matching the given species.
+     * Method Overloading (1): Returns a list of pets matching the given species.
      * If species is "All" (or blank), returns all registered pets.
      *
      * @param species "Dog", "Cat", or "All"
@@ -169,7 +108,7 @@ public class PetService {
     }
 
     /**
-     * Method Overloading (4): Returns pets filtered by adoption availability.
+     * Method Overloading (2): Returns pets filtered by adoption availability.
      *
      * @param availableOnly true for available pets only, false for adopted pets only
      * @return ArrayList of matching Animal objects
@@ -179,7 +118,7 @@ public class PetService {
     }
 
     /**
-     * Method Overloading (5): Returns pets matching both species and availability filter.
+     * Method Overloading (3): Returns pets matching both species and availability filter.
      *
      * @param species "Dog", "Cat", or "All"
      * @param onlyAvailable if true, includes only pets available for adoption;
@@ -191,7 +130,7 @@ public class PetService {
     }
 
     /**
-     * Method Overloading (6): Searches pets using Pet ID, species, and adoption status together.
+     * Method Overloading (4): Searches pets using Pet ID, species, and adoption status together.
      * All non-"All" / non-empty criteria must match (combined filtering).
      *
      * @param petId optional Pet ID (e.g., "PET-101"); blank matches any ID

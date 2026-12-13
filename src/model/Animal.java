@@ -25,9 +25,27 @@ public abstract class Animal implements Adoptable {
     // Private data members (Encapsulation)
     private String petId;
     private String name;
+    private String gender;
     private int age;
     private boolean vaccinated;
     private boolean adopted;
+
+    /**
+     * Updates the static pet ID counter when loading existing records from file
+     * so newly registered pets never collide with loaded IDs.
+     */
+    public static void syncCounterFromId(String existingPetId) {
+        if (existingPetId != null && existingPetId.toUpperCase().startsWith(ID_PREFIX)) {
+            try {
+                int numericId = Integer.parseInt(existingPetId.substring(ID_PREFIX.length()).trim());
+                if (numericId > petCounter) {
+                    petCounter = numericId;
+                }
+            } catch (NumberFormatException ignored) {
+                // Ignore custom/non-numeric IDs
+            }
+        }
+    }
 
     /**
      * Generates a unique Pet ID automatically using the static counter.
@@ -45,6 +63,7 @@ public abstract class Animal implements Adoptable {
     public Animal(String name, int age, boolean vaccinated) {
         this.petId = generatePetId();
         this.name = name;
+        this.gender = "Not Specified";
         setAge(age);
         this.vaccinated = vaccinated;
         this.adopted = false; // Newly registered pets are always available
@@ -56,6 +75,19 @@ public abstract class Animal implements Adoptable {
      */
     public Animal(String name, int age) {
         this(name, age, false); // Calls Constructor 1
+    }
+
+    /**
+     * Constructor 3: Restores a pet record loaded from persistent file storage.
+     */
+    protected Animal(String petId, String name, int age, boolean vaccinated, boolean adopted) {
+        this.petId = petId;
+        this.name = name;
+        this.gender = "Not Specified";
+        setAge(age);
+        this.vaccinated = vaccinated;
+        this.adopted = adopted;
+        syncCounterFromId(petId);
     }
 
     // --- Getters and Setters (Encapsulation) ---
@@ -70,6 +102,18 @@ public abstract class Animal implements Adoptable {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    public String getGender() {
+        return gender;
+    }
+
+    public void setGender(String gender) {
+        if (gender == null || gender.trim().isEmpty()) {
+            this.gender = "Not Specified";
+        } else {
+            this.gender = gender.trim();
+        }
     }
 
     public int getAge() {
@@ -125,6 +169,11 @@ public abstract class Animal implements Adoptable {
      * Returns the species name (e.g., "Dog" or "Cat").
      */
     public abstract String getSpecies();
+
+    /**
+     * Returns a short care note specific to the species (demonstrates Polymorphism).
+     */
+    public abstract String getCareNote();
 
     /**
      * Displays full details of the pet.

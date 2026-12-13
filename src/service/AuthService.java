@@ -5,6 +5,8 @@ import java.util.ArrayList;
 import model.Admin;
 import model.User;
 import model.UserAccount;
+import util.FileStorageUtil;
+import util.PasswordUtil;
 
 /**
  * AuthService handles authentication, role validation, and user registration
@@ -22,8 +24,26 @@ public class AuthService {
 
     public AuthService() {
         this.accountList = new ArrayList<>();
-        // Predefined Admin account for initial testing
-        accountList.add(new Admin("ADM-01", "System Admin", "admin", "admin123"));
+        // Predefined Admin account for initial testing (password hashed in memory)
+        accountList.add(new Admin(
+                "ADM-01",
+                "System Admin",
+                "admin",
+                PasswordUtil.hashPassword("admin123")
+        ));
+        loadUsersFromFile();
+    }
+
+    /**
+     * Loads registered user accounts from users.txt while preventing duplicate IDs or usernames.
+     */
+    private void loadUsersFromFile() {
+        ArrayList<User> loadedUsers = FileStorageUtil.loadUsers();
+        for (User user : loadedUsers) {
+            if (!isDuplicateUserId(user.getUserId()) && !isDuplicateUsername(user.getUsername())) {
+                accountList.add(user);
+            }
+        }
     }
 
     /**
@@ -98,9 +118,11 @@ public class AuthService {
         newUser.setUserId(userId);
         newUser.setName(name);
         newUser.setUsername(username);
+        newUser.setPassword(PasswordUtil.hashPassword(password));
         newUser.setContactNumber(contact);
 
         accountList.add(newUser);
+        FileStorageUtil.saveUsers(accountList);
     }
 
     /**
